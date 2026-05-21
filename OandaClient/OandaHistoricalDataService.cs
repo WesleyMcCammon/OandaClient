@@ -52,21 +52,21 @@ public class OandaHistoricalDataService
 }
 public class OandaCandlesResponse
 {
-    public List<Candle> Candles { get; set; }
+    public List<Candle> Candles { get; set; } = default!;
 }
 
 public class Candle
 {
     public bool Complete { get; set; }
-    public string Time { get; set; }
+    public string Time { get; set; } = string.Empty;
     public int Volume { get; set; }
-    public Mid Mid { get; set; }
+    public Mid Mid { get; set; } = default!;
 }
 
 public class Mid
 {
-    public string O { get; set; } // Open
-    public string H { get; set; } // High
-    public string L { get; set; } // Low
-    public string C { get; set; } // Close
+    public string O { get; set; } = string.Empty; // Open
+    public string H { get; set; } = string.Empty; // High
+    public string L { get; set; } = string.Empty; // Low
+    public string C { get; set; } = string.Empty; // Close
 }
