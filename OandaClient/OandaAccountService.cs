@@ -38,15 +38,8 @@ public class OandaAccountService
     }
 }
 
-public class OandaAccountsResponse
-{
-    public List<AccountSummary> Accounts { get; set; } = default!;
-}
 
-public class AccountSummary
-{
-    public string Id { get; set; } = string.Empty;
-    public string[]? Tags { get; set; }
-}
+
+
 
 // {"accounts":[{"id":"101-001-12575852-001","tags":[]}]}

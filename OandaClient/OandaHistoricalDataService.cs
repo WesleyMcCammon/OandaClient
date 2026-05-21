@@ -1,6 +1,4 @@
-﻿using System;
-using System.Net.Http;
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace OandaClient;
@@ -49,24 +47,4 @@ public class OandaHistoricalDataService
 
         return result?.Candles ?? new List<Candle>();
     }
-}
-public class OandaCandlesResponse
-{
-    public List<Candle> Candles { get; set; } = default!;
-}
-
-public class Candle
-{
-    public bool Complete { get; set; }
-    public string Time { get; set; } = string.Empty;
-    public int Volume { get; set; }
-    public Mid Mid { get; set; } = default!;
-}
-
-public class Mid
-{
-    public string O { get; set; } = string.Empty; // Open
-    public string H { get; set; } = string.Empty; // High
-    public string L { get; set; } = string.Empty; // Low
-    public string C { get; set; } = string.Empty; // Close
 }
