@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using OandaClient.Model;
+using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -9,7 +10,7 @@ public class OandaInstrumentService
     private readonly HttpClient _httpClient;
     private readonly string _accountId;
 
-    public OandaInstrumentService(string apiToken, string accountId)
+    public OandaInstrumentService(string accountId)
     {
         _accountId = accountId;
 
@@ -21,7 +22,7 @@ public class OandaInstrumentService
         };
 
         _httpClient.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", apiToken);
+            new AuthenticationHeaderValue("Bearer", Security.ApiToken);
     }
 
     public async Task<List<Instrument>> GetInstrumentsAsync()
