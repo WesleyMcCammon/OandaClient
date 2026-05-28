@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using OandaClient.Model;
+using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace OandaClient;
@@ -6,7 +7,7 @@ namespace OandaClient;
 public class OandaAccountService
 {
     private readonly HttpClient _httpClient;
-    public OandaAccountService(string apiToken, bool usePractice = true)
+    public OandaAccountService(bool usePractice = true)
     {
         _httpClient = new HttpClient
         {
@@ -18,7 +19,7 @@ public class OandaAccountService
         };
 
         _httpClient.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", apiToken);
+            new AuthenticationHeaderValue("Bearer", Security.ApiToken);
     }
 
     public async Task<List<AccountSummary>> GetAccountsAsync()

@@ -5,7 +5,7 @@ public static class OandaClientTest
     public static string apiToken = "90deb5a929e382e757addafec2e37b6b-5bc5012291a7d6cf5921b2cde2481948";
     public static async Task<string[]> GetAccountList()
     {
-        var service = new OandaAccountService(apiToken, usePractice: true);
+        var service = new OandaAccountService(true);
         var accounts = await service.GetAccountsAsync();
         var list = new List<string>();
 
@@ -19,13 +19,13 @@ public static class OandaClientTest
 
     public static async Task<List<Instrument>> GetInstrument(string accountId)
     {
-        var service = new OandaInstrumentService(apiToken, accountId);
+        var service = new OandaInstrumentService(accountId);
         return await service.GetInstrumentsAsync();
     }
 
     public static async Task<List<Candle>> GetHistoricalData()
     {
-        var service = new OandaHistoricalDataService(apiToken, usePractice: true);
+        var service = new OandaHistoricalDataService(true);
 
         return await service.GetCandlesAsync(
             instrument: "EUR_USD",

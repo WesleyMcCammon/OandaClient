@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using OandaClient.Model;
+using System.Net.Http.Headers;
 using System.Text.Json;
 
 namespace OandaClient;
@@ -6,8 +7,10 @@ namespace OandaClient;
 public class OandaHistoricalDataService
 {
     private readonly HttpClient _httpClient;
+    private IDictionary<HistoricalDataCache, List<Candle>> _historicalDataCache = 
+        new Dictionary<HistoricalDataCache, List<Candle>>();
 
-    public OandaHistoricalDataService(string apiToken, bool usePractice = true)
+    public OandaHistoricalDataService(bool usePractice = true)
     {
         _httpClient = new HttpClient
         {
@@ -19,7 +22,30 @@ public class OandaHistoricalDataService
         };
 
         _httpClient.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Bearer", apiToken);
+            new AuthenticationHeaderValue("Bearer", Security.ApiToken);
+    }
+
+    public async Task<List<Candle>> LoadDaily(string instrument)
+    {
+        IEnumerable<KeyValuePair<HistoricalDataCache, List<Candle>>> cacheSearch =
+            _historicalDataCache
+            .Where(h => h.Key.Symbol == instrument &&
+                h.Key.Date == DateTime.Now.Date &&
+                h.Key.TimeFrame == "D" &&
+                h.Key.TimeFrameLength == 1);
+
+        if (cacheSearch.Any()) return cacheSearch.First().Value;
+        
+        var candles = await GetCandlesAsync(instrument, "D", 30);
+        _historicalDataCache.Add(new HistoricalDataCache
+            {
+                Date = DateTime.Now,
+                Symbol = instrument,
+                TimeFrame = "D",
+                TimeFrameLength = 1
+            }, candles);
+
+        return candles;
     }
 
     public async Task<List<Candle>> GetCandlesAsync(
